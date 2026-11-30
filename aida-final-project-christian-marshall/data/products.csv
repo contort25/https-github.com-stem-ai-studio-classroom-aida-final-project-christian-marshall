@@ -1,0 +1,26 @@
+product_id,product_name,category,supplier,stock_on_hand,min_stock_level,moq,lead_time_days,unit_cost,demand_pattern
+P001,Sparkling Water 12pk,Beverages,Prairie Beverage Co.,152,30,84,5,8.8,steady
+P002,Cold Brew Coffee,Beverages,Prairie Beverage Co.,72,35,720,5,14.31,trending_up
+P003,Orange Juice 1L,Beverages,Prairie Beverage Co.,44,15,48,5,8.81,trending_down
+P004,Iced Tea 6pk,Beverages,Prairie Beverage Co.,40,20,276,5,1.89,intermittent
+P005,Energy Drink 4pk,Beverages,Prairie Beverage Co.,38,30,360,5,2.07,steady
+P006,Kettle Chips,Snacks,Northline Foods,0,10,180,4,6.27,steady
+P007,Trail Mix,Snacks,Northline Foods,77,10,276,4,7.33,trending_up
+P008,Granola Bars 6pk,Snacks,Northline Foods,35,10,120,4,12.4,trending_down
+P009,Pretzels,Snacks,Northline Foods,151,25,360,4,17.5,intermittent
+P010,Rice Crackers,Snacks,Northline Foods,19,25,72,4,10.72,steady
+P011,Paper Towels 6pk,Household,CleanPath Supply,17,15,24,7,3.0,steady
+P012,Dish Soap,Household,CleanPath Supply,88,105,600,7,11.82,trending_up
+P013,Laundry Pods,Household,CleanPath Supply,135,20,180,7,16.38,trending_down
+P014,Trash Bags 40ct,Household,CleanPath Supply,14,15,120,7,4.11,intermittent
+P015,All-Purpose Cleaner,Household,CleanPath Supply,11,15,96,7,4.56,steady
+P016,Toothpaste,Personal Care,Aspen Wellness Dist.,538,70,252,6,14.67,steady
+P017,Shampoo,Personal Care,Aspen Wellness Dist.,7,25,96,6,16.51,trending_up
+P018,Hand Soap,Personal Care,Aspen Wellness Dist.,60,60,900,6,2.07,trending_down
+P019,Sunscreen SPF 50,Personal Care,Aspen Wellness Dist.,19,10,120,6,10.29,intermittent
+P020,Lip Balm,Personal Care,Aspen Wellness Dist.,0,20,72,6,3.08,steady
+P021,BBQ Charcoal,Seasonal,Summit Seasonal Goods,6,80,60,10,13.63,seasonal_summer
+P022,Patio Citronella Candle,Seasonal,Summit Seasonal Goods,30,10,60,10,11.81,seasonal_summer
+P023,Pool Noodle,Seasonal,Summit Seasonal Goods,10,10,48,10,13.25,seasonal_summer
+P024,Bug Spray,Seasonal,Summit Seasonal Goods,181,40,36,10,3.14,seasonal_summer
+P025,Ice Pack Cooler,Seasonal,Summit Seasonal Goods,4,150,900,10,10.53,seasonal_summer

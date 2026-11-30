@@ -1,0 +1,26 @@
+product_id,product_name,demand_pattern,actual_daily_holdout,recent_window_estimate,trend_model_estimate,full_history_baseline,recent_abs_error,trend_abs_error,baseline_abs_error
+P001,Sparkling Water 12pk,steady,5.96,6.46,6.46,6.35,0.5,0.5,0.39
+P002,Cold Brew Coffee,trending_up,19.68,15.96,17.85,12.33,3.71,1.83,7.35
+P003,Orange Juice 1L,trending_down,2.11,2.43,2.19,3.23,0.32,0.08,1.12
+P004,Iced Tea 6pk,intermittent,4.71,3.71,4.22,2.32,1.0,0.49,2.4
+P005,Energy Drink 4pk,steady,6.18,6.21,6.23,6.23,0.04,0.05,0.06
+P006,Kettle Chips,steady,2.14,2.04,2.05,2.14,0.11,0.1,0.01
+P007,Trail Mix,trending_up,4.29,3.93,4.64,2.9,0.36,0.35,1.39
+P008,Granola Bars 6pk,trending_down,2.54,3.25,2.64,4.52,0.71,0.1,1.98
+P009,Pretzels,intermittent,7.86,5.39,5.32,6.21,2.46,2.54,1.65
+P010,Rice Crackers,steady,11.64,11.11,11.27,10.83,0.54,0.37,0.81
+P011,Paper Towels 6pk,steady,2.11,2.18,2.25,2.12,0.07,0.15,0.01
+P012,Dish Soap,trending_up,15.29,12.75,13.84,10.08,2.54,1.44,5.21
+P013,Laundry Pods,trending_down,2.0,2.82,2.37,3.4,0.82,0.37,1.4
+P014,Trash Bags 40ct,intermittent,3.07,3.14,5.31,2.01,0.07,2.24,1.06
+P015,All-Purpose Cleaner,steady,3.21,3.0,2.61,3.28,0.21,0.6,0.06
+P016,Toothpaste,steady,12.96,13.82,15.0,12.82,0.86,2.03,0.15
+P017,Shampoo,trending_up,4.61,3.82,4.08,2.98,0.79,0.53,1.63
+P018,Hand Soap,trending_down,6.82,8.07,7.89,11.75,1.25,1.07,4.93
+P019,Sunscreen SPF 50,intermittent,2.75,0.79,0.0,1.8,1.96,2.75,0.95
+P020,Lip Balm,steady,3.14,3.11,2.54,3.3,0.04,0.6,0.16
+P021,BBQ Charcoal,seasonal_summer,4.54,10.68,8.97,7.16,6.14,4.44,2.63
+P022,Patio Citronella Candle,seasonal_summer,1.18,2.96,2.38,1.79,1.79,1.21,0.61
+P023,Pool Noodle,seasonal_summer,1.46,3.0,2.64,1.82,1.54,1.17,0.36
+P024,Bug Spray,seasonal_summer,2.36,5.43,4.13,3.48,3.07,1.77,1.12
+P025,Ice Pack Cooler,seasonal_summer,5.89,13.89,12.17,8.88,8.0,6.28,2.99

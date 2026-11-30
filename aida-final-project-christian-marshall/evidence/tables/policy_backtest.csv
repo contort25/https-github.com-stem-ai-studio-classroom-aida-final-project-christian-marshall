@@ -1,0 +1,26 @@
+product_id,product_name,demand_pattern,start_stock,units_demanded,baseline_units_short,data_units_short,baseline_stockout_days,data_stockout_days,baseline_orders,data_orders,baseline_ending_stock,data_ending_stock,baseline_avg_stock,data_avg_stock
+P001,Sparkling Water 12pk,steady,83,524,6,2,1,1,6,3,69,126,41.9,93.4
+P002,Cold Brew Coffee,trending_up,181,1397,82,9,6,2,2,2,306,233,341.1,355.9
+P003,Orange Juice 1L,trending_down,46,204,3,3,1,1,4,3,37,8,27.2,39.9
+P004,Iced Tea 6pk,intermittent,22,315,17,17,3,3,2,2,276,276,138.5,138.5
+P005,Energy Drink 4pk,steady,99,509,5,1,1,1,2,2,315,311,168.6,173.2
+P006,Kettle Chips,steady,30,179,0,0,0,0,1,1,31,31,89.5,89.5
+P007,Trail Mix,trending_up,42,324,6,0,2,0,2,2,0,270,121.2,131.8
+P008,Granola Bars 6pk,trending_down,67,265,1,0,1,0,2,2,43,62,60.1,71.5
+P009,Pretzels,intermittent,68,572,66,66,2,2,2,2,282,282,163.1,163.1
+P010,Rice Crackers,steady,149,938,142,0,16,0,10,3,1,207,33.1,168.6
+P011,Paper Towels 6pk,steady,28,182,9,3,4,2,7,3,23,48,12.0,32.8
+P012,Dish Soap,trending_up,149,1112,0,0,0,0,2,2,237,237,317.1,317.1
+P013,Laundry Pods,trending_down,45,208,1,0,1,0,2,2,18,17,80.6,81.9
+P014,Trash Bags 40ct,intermittent,13,206,5,0,1,0,2,2,52,47,73.6,77.9
+P015,All-Purpose Cleaner,steady,47,258,15,7,6,2,3,3,92,92,42.1,47.8
+P016,Toothpaste,steady,179,1101,21,2,3,1,4,3,107,281,122.3,198.7
+P017,Shampoo,trending_up,47,329,5,0,1,0,4,3,11,34,47.6,54.7
+P018,Hand Soap,trending_down,172,667,0,0,0,0,1,1,405,405,511.4,511.4
+P019,Sunscreen SPF 50,intermittent,42,133,0,0,0,0,1,1,29,29,70.2,91.6
+P020,Lip Balm,steady,46,274,0,0,0,0,4,3,60,64,35.5,49.4
+P021,BBQ Charcoal,seasonal_summer,107,809,312,54,29,6,8,3,90,322,24.8,190.4
+P022,Patio Citronella Candle,seasonal_summer,24,209,51,15,17,5,3,3,46,86,24.4,52.9
+P023,Pool Noodle,seasonal_summer,25,216,59,13,20,5,3,3,12,78,17.4,51.4
+P024,Bug Spray,seasonal_summer,46,409,132,31,23,6,8,3,57,135,15.9,93.9
+P025,Ice Pack Cooler,seasonal_summer,139,1018,9,9,1,1,2,2,930,930,450.1,450.1

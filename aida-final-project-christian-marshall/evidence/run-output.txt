@@ -1,0 +1,106 @@
+AIDA 1141 Final Project: Retail Inventory Reordering and MOQ Analysis
+
+0. Data check (raw files, nothing filled in)
+   NOTE    Records: 25 products, 4550 daily sales rows
+   PASS    Missing values: no blank values in either file
+   PASS    Negative or non-numeric values: every number is readable and 0 or more
+   PASS    Duplicate products: every product_id is unique
+   PASS    Duplicate sales days: one sales row per product per day
+   PASS    Sales for unknown products: every sales row matches a product
+   PASS    Missing sales days: all 25 products have a row for all 182 days (2026-03-01 to 2026-08-29)
+   PASS    Zero MOQ or lead time: every product has an MOQ and a lead time above 0
+   PASS    Products with no recent sales: every product sold something in the last 28 days
+
+Products: 25; sales days: 182 (2026-03-01 to 2026-08-29)
+
+0b. Exploratory summary (before any method is applied)
+   Pattern            n  Mean/day  SD/day  Zero days  First->last 4 wk
+   intermittent       4      3.32    7.05      80.5%             +76%
+   seasonal_summer    5      4.39    3.20       5.7%             +84%
+   steady             8      5.89    1.89       0.4%              +0%
+   trending_down      4      5.36    2.27       0.0%             -54%
+   trending_up        4      7.67    3.15       0.1%            +115%
+   Weekend lift (non-intermittent products): +23% on average
+   Out of stock now: 2 products; stock over 3x the minimum: 7 products
+   Unusual cases:
+     P001 Sparkling Water 12pk     stock over 3x the minimum
+     P002 Cold Brew Coffee         spike: 38 in one day; last 4 weeks +120% vs first 4
+     P003 Orange Juice 1L          last 4 weeks -50% vs first 4
+     P004 Iced Tea 6pk             mostly zero-sales days; last 4 weeks +103% vs first 4
+     P005 Energy Drink 4pk         spike: 15 in one day
+     P006 Kettle Chips             out of stock now
+     P007 Trail Mix                last 4 weeks +114% vs first 4; stock over 3x the minimum
+     P008 Granola Bars 6pk         last 4 weeks -56% vs first 4; stock over 3x the minimum
+     P009 Pretzels                 mostly zero-sales days; last 4 weeks +114% vs first 4; stock over 3x the minimum
+     P012 Dish Soap                last 4 weeks +113% vs first 4
+     P013 Laundry Pods             last 4 weeks -53% vs first 4; stock over 3x the minimum
+     P014 Trash Bags 40ct          mostly zero-sales days; spike: 21 in one day
+     P016 Toothpaste               stock over 3x the minimum
+     P017 Shampoo                  spike: 9 in one day; last 4 weeks +111% vs first 4
+     P018 Hand Soap                last 4 weeks -55% vs first 4
+     P019 Sunscreen SPF 50         mostly zero-sales days; last 4 weeks +71% vs first 4
+     P020 Lip Balm                 out of stock now
+     P021 BBQ Charcoal             spike: 30 in one day; last 4 weeks +69% vs first 4
+     P022 Patio Citronella Candle  last 4 weeks +106% vs first 4
+     P023 Pool Noodle              last 4 weeks +64% vs first 4
+     P024 Bug Spray                last 4 weeks +83% vs first 4; stock over 3x the minimum
+     P025 Ice Pack Cooler          last 4 weeks +99% vs first 4
+Settings: recent window 28 d, holdout 28 d, order covers lead time + 30 d, excess cover 60 d
+
+1. Reorder recommendations (as of the last sales day)
+   Flagged for reorder: 12 of 25 (store rule 'below minimum stock' flags 9)
+   Flagged by data only: ['P002', 'P018', 'P023']; by store rule only: none
+   MOQ is enough: 3
+   Order more than MOQ: 6
+   MOQ likely creates excess: 3
+   ID    Product                  Stock    ROP  Need  MOQ Order  Cover  Assessment
+   P002  Cold Brew Coffee            72   98.4   617  720   720   40.2  MOQ is enough
+   P006  Kettle Chips                 0   10.0    73  180   180   84.0  MOQ likely creates excess
+   P010  Rice Crackers               19   46.6   377   72   377   34.0  Order more than MOQ
+   P012  Dish Soap                   88  107.0   478  600   600   45.0  MOQ is enough
+   P014  Trash Bags 40ct             14   21.5   100  120   120   43.6  MOQ is enough
+   P015  All-Purpose Cleaner         11   22.5   108   96   108   37.0  Order more than MOQ
+   P017  Shampoo                      7   27.6   159   96   159   36.0  Order more than MOQ
+   P018  Hand Soap                   60   60.0   186  900   900  140.7  MOQ likely creates excess
+   P020  Lip Balm                     0   20.0   114   72   114   36.3  Order more than MOQ
+   P021  BBQ Charcoal                 6   80.0   176   60   176   40.1  Order more than MOQ
+   P023  Pool Noodle                 10   14.6    49   48    49   40.3  Order more than MOQ
+   P025  Ice Pack Cooler              4  150.0   232  900   900  153.4  MOQ likely creates excess
+
+2. Demand estimate check (estimate before 2026-08-02, compared with the last 28 days)
+   MAE, 4-week average (used for recommendations)    1.55 units/day
+   MAE, LinearRegression trend model (56-day fit)    1.32 units/day
+   MAE, Full-history average (baseline)              1.62 units/day
+   Pattern            n  4-week avg  Trend model  Baseline
+   intermittent       4        1.38         2.00      1.51
+   seasonal_summer    5        4.11         2.97      1.54
+   steady             8        0.29         0.55      0.20
+   trending_down      4        0.78         0.40      2.36
+   trending_up        4        1.85         1.04      3.89
+
+3. Policy comparison: replay of the last 84 days (simulated; start stock = 14 days of demand; lost sales not backordered)
+   Units demanded across all products: 12358
+                             Store rule  Data-driven
+   Units short                      947          232
+   Stockout product-days            139           38
+   Orders placed                     87           59
+   Ending stock (units)            3529         4611
+   Fill rate                      92.3%        98.1%
+   Average stock held              3029         3727
+
+4. Changed-setting check (one setting changed per run; recommendations + replay)
+   Run                            MAE Flagged Enough  >MOQ Excess   Lost   Fill Avg stock  Store rule lost
+   Default settings              1.55      12      3     6      3    232  98.1%      3727              947
+   Sales window 2 weeks          1.44      12      4     5      3    171  98.6%      3663              947
+   Sales window 8 weeks          1.81      12      3     6      3    364  97.0%      3655              947
+   Cover lead time + 14 days     1.55      12      7     2      3    256  97.9%      3274              947
+   Cover lead time + 45 days     1.55      12      0     9      3    179  98.6%      4326              947
+   Excess limit 45 days          1.55      12      2     6      4    232  98.1%      3727              947
+   Excess limit 90 days          1.55      12      4     6      2    232  98.1%      3727              947
+   Deliveries 3 days late        1.55      12      3     6      3    980  92.1%      3276             1932
+   Store rule (for comparison)              9                        947  92.3%      3029              947
+   'Store rule lost' = the store rule under the same conditions (it only changes when deliveries are late).
+
+Tables written to evidence/tables/: data_quality_check.csv, exploratory_summary.csv, reorder_recommendations.csv, demand_estimate_validation.csv, policy_backtest.csv, changed_setting_check.csv
+Figures written to evidence/figures/: fig0_exploratory_sales_and_stock.png, fig1_moq_check.png, fig2_demand_error_by_pattern.png, fig3_replay_comparison.png, fig4_changed_setting_check.png, fig5_seasonal_failure_case.png
+These results support a manager's review; they do not place orders.

@@ -1,0 +1,10 @@
+run,changed_setting,demand_estimate_mae,flagged_for_reorder,moq_is_enough,order_more_than_moq,moq_likely_excess,replay_units_short,replay_fill_rate,replay_avg_stock,replay_orders,store_rule_units_short_same_conditions,store_rule_fill_rate_same_conditions
+Default settings,none,1.55,12,3,6,3,232,0.9812,3727,59,947,0.9234
+Sales window 2 weeks,RECENT_WINDOW_DAYS=14,1.44,12,4,5,3,171,0.9862,3663,59,947,0.9234
+Sales window 8 weeks,RECENT_WINDOW_DAYS=56,1.81,12,3,6,3,364,0.9705,3655,59,947,0.9234
+Cover lead time + 14 days,COVER_DAYS=14,1.55,12,7,2,3,256,0.9793,3274,78,947,0.9234
+Cover lead time + 45 days,COVER_DAYS=45,1.55,12,0,9,3,179,0.9855,4326,46,947,0.9234
+Excess limit 45 days,EXCESS_COVER_DAYS=45,1.55,12,2,6,4,232,0.9812,3727,59,947,0.9234
+Excess limit 90 days,EXCESS_COVER_DAYS=90,1.55,12,4,6,2,232,0.9812,3727,59,947,0.9234
+Deliveries 3 days late,DELIVERY_DELAY_DAYS=3,1.55,12,3,6,3,980,0.9207,3276,58,1932,0.8437
+Store rule (for comparison),n/a,,9,,,,947,0.9234,3029,87,947,0.9234

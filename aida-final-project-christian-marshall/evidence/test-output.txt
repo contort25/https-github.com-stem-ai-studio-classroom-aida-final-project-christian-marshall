@@ -1,0 +1,38 @@
+test_replay_start_stock_does_not_depend_on_the_sales_window (test_reorder_logic.ChangedSettingFairnessTests.test_replay_start_stock_does_not_depend_on_the_sales_window) ... ok
+test_blank_value_is_a_problem_not_a_zero (test_reorder_logic.DataCheckTests.test_blank_value_is_a_problem_not_a_zero) ... ok
+test_clean_data_has_no_problems (test_reorder_logic.DataCheckTests.test_clean_data_has_no_problems) ... ok
+test_duplicates_and_unknown_products (test_reorder_logic.DataCheckTests.test_duplicates_and_unknown_products) ... ok
+test_missing_sales_day_is_caught (test_reorder_logic.DataCheckTests.test_missing_sales_day_is_caught) ... ok
+test_negative_and_non_numeric_values (test_reorder_logic.DataCheckTests.test_negative_and_non_numeric_values) ... ok
+test_no_recent_sales_is_a_note_not_a_problem (test_reorder_logic.DataCheckTests.test_no_recent_sales_is_a_note_not_a_problem) ... ok
+test_zero_moq_is_a_problem (test_reorder_logic.DataCheckTests.test_zero_moq_is_a_problem) ... ok
+test_late_delivery_arrives_later_and_loses_more_sales (test_reorder_logic.DeliveryDelayTests.test_late_delivery_arrives_later_and_loses_more_sales) ... ok
+test_baseline_uses_all_history (test_reorder_logic.DemandEstimateTests.test_baseline_uses_all_history) ... ok
+test_empty_history_raises (test_reorder_logic.DemandEstimateTests.test_empty_history_raises) ... ok
+test_recent_window_uses_only_last_days (test_reorder_logic.DemandEstimateTests.test_recent_window_uses_only_last_days) ... ok
+test_trend_model_flat_sales_gives_the_average (test_reorder_logic.DemandEstimateTests.test_trend_model_flat_sales_gives_the_average) ... ok
+test_trend_model_follows_a_straight_line (test_reorder_logic.DemandEstimateTests.test_trend_model_follows_a_straight_line) ... ok
+test_trend_model_never_predicts_negative_sales (test_reorder_logic.DemandEstimateTests.test_trend_model_never_predicts_negative_sales) ... ok
+test_trend_model_uses_only_the_fit_window (test_reorder_logic.DemandEstimateTests.test_trend_model_uses_only_the_fit_window) ... ok
+test_mae (test_reorder_logic.MaeTests.test_mae) ... ok
+test_moq_flags_excess (test_reorder_logic.MoqAssessmentTests.test_moq_flags_excess) ... ok
+test_moq_raises_small_order_and_fits (test_reorder_logic.MoqAssessmentTests.test_moq_raises_small_order_and_fits) ... ok
+test_need_above_moq (test_reorder_logic.MoqAssessmentTests.test_need_above_moq) ... ok
+test_no_order_needed (test_reorder_logic.MoqAssessmentTests.test_no_order_needed) ... ok
+test_zero_demand_cover_is_infinite (test_reorder_logic.MoqAssessmentTests.test_zero_demand_cover_is_infinite) ... ok
+test_low_stock_is_flagged_and_order_meets_moq (test_reorder_logic.RecommendTests.test_low_stock_is_flagged_and_order_meets_moq) ... ok
+test_well_stocked_is_not_flagged (test_reorder_logic.RecommendTests.test_well_stocked_is_not_flagged) ... ok
+test_lead_time_demand (test_reorder_logic.ReorderPointTests.test_lead_time_demand) ... ok
+test_never_below_store_minimum (test_reorder_logic.ReorderPointTests.test_never_below_store_minimum) ... ok
+test_target_covers_lead_time_plus_cover_days (test_reorder_logic.ReorderPointTests.test_target_covers_lead_time_plus_cover_days) ... ok
+test_target_never_below_store_minimum (test_reorder_logic.ReorderPointTests.test_target_never_below_store_minimum) ... ok
+test_settings_change_and_restore (test_reorder_logic.SettingsTests.test_settings_change_and_restore) ... ok
+test_window_setting_reaches_the_estimate (test_reorder_logic.SettingsTests.test_window_setting_reaches_the_estimate) ... ok
+test_baseline_orders_moq_and_delivery_arrives_after_lead_time (test_reorder_logic.SimulationTests.test_baseline_orders_moq_and_delivery_arrives_after_lead_time) ... ok
+test_data_driven_ignores_future_spike (test_reorder_logic.SimulationTests.test_data_driven_ignores_future_spike) ... ok
+test_unknown_policy_raises (test_reorder_logic.SimulationTests.test_unknown_policy_raises) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.015s
+
+OK

@@ -1,0 +1,459 @@
+<title>Reorder &amp; MOQ Checker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+
+:root {
+  --bg: #eef2f0;
+  --surface: #ffffff;
+  --sunken: #e4eae7;
+  --ink: #17211d;
+  --muted: #55645e;
+  --line: #d2dbd7;
+  --accent: #1d6b57;
+  --accent-soft: #d9ece5;
+  --accent-ink: #ffffff;
+  --band: #164f41;
+  --band-ink: #f2f7f5;
+  --band-muted: #b5d3c8;
+  --ok: #1f7a4a;   --ok-bg: #dcefe3;
+  --warn: #8a5a00; --warn-bg: #f8e9c6;
+  --crit: #a3332b; --crit-bg: #f6dcd8;
+  --info: #2f5c8a; --info-bg: #dbe6f2;
+  --shadow: 0 1px 2px rgba(23, 33, 29, 0.06), 0 4px 14px rgba(23, 33, 29, 0.06);
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111816; --surface: #1a2320; --sunken: #212c28; --ink: #e6ede9; --muted: #9db0a8; --line: #33423c;
+    --accent: #52bb98; --accent-soft: #1d3a31; --accent-ink: #0b1410;
+    --band: #0f3a30; --band-ink: #eaf4f0; --band-muted: #8fc2b0;
+    --ok: #74cf9c; --ok-bg: #1d3a2b; --warn: #e7b85a; --warn-bg: #3d3018;
+    --crit: #f08f84; --crit-bg: #432420; --info: #8db7e3; --info-bg: #1f3045;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111816; --surface: #1a2320; --sunken: #212c28; --ink: #e6ede9; --muted: #9db0a8; --line: #33423c;
+  --accent: #52bb98; --accent-soft: #1d3a31; --accent-ink: #0b1410;
+  --band: #0f3a30; --band-ink: #eaf4f0; --band-muted: #8fc2b0;
+  --ok: #74cf9c; --ok-bg: #1d3a2b; --warn: #e7b85a; --warn-bg: #3d3018;
+  --crit: #f08f84; --crit-bg: #432420; --info: #8db7e3; --info-bg: #1f3045;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 14px rgba(0, 0, 0, 0.25);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.5; padding-block: 0 64px; }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.inner { max-width: 1280px; margin: 0 auto; }
+h1, h2 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.1; }
+p { margin: 0; }
+
+.band { background: var(--band); color: var(--band-ink); padding-block: 36px 40px; }
+.band .inner { display: grid; gap: 10px; }
+.eyebrow { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--band-muted); font-weight: 600; }
+h1 { font-size: clamp(2.1rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: 0.01em; }
+.lede { color: var(--band-muted); max-width: 62ch; font-size: 1.05rem; }
+
+main.inner { display: grid; gap: 36px; margin-top: 32px; }
+.section { display: grid; gap: 14px; }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.step { font-family: var(--font-mono); font-weight: 700; font-size: 0.85rem; color: var(--accent-ink); background: var(--accent); border-radius: 999px; width: 1.9em; height: 1.9em; display: inline-grid; place-items: center; transform: translateY(-2px); }
+h2 { font-size: 1.6rem; font-weight: 700; }
+.section-head p { color: var(--muted); font-size: 0.95rem; flex-basis: 100%; }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 12px 14px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
+th { font-family: var(--font-display); font-weight: 600; font-size: 0.88rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--sunken); white-space: nowrap; }
+th .sub { display: block; text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-weight: 500; font-size: 0.78rem; }
+tr:last-child td { border-bottom: 0; }
+.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th.typed { color: var(--accent); }
+th.num { font-family: var(--font-display); }
+
+/* Inputs */
+#inputTable { min-width: 1240px; table-layout: fixed; }
+#inputTable th { white-space: normal; }
+#resultTable th:first-child { width: 26%; }
+select, input {
+  font: inherit; font-size: 1rem; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; width: 100%; min-width: 0;
+}
+select { cursor: pointer; padding-right: 28px; }
+input[type="number"] { font-family: var(--font-mono); text-align: right; background: var(--accent-soft); border-color: transparent; }
+input[type="number"]:hover { border-color: var(--accent); }
+select:focus-visible, input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+input.bad { border-color: var(--crit); background: var(--crit-bg); }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button {
+  font: inherit; font-weight: 600; font-size: 0.98rem; cursor: pointer;
+  border-radius: 8px; padding: 10px 18px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink);
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button.remove { padding: 6px 10px; font-size: 0.85rem; color: var(--crit); background: transparent; border-color: transparent; }
+button.remove:hover { border-color: var(--crit); }
+.toast { font-size: 0.92rem; color: var(--accent); font-weight: 600; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 640px) { .tiles { grid-template-columns: 1fr; } }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow); display: grid; gap: 2px; border-top: 4px solid var(--tile-color, var(--accent)); }
+.tile b { font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.tile b small { font-size: 1.1rem; color: var(--muted); font-weight: 600; }
+.tile span { color: var(--muted); font-size: 0.95rem; }
+.tile.crit { --tile-color: var(--crit); }
+.tile.store { --tile-color: var(--muted); }
+.tile.warn { --tile-color: var(--warn); }
+
+#resultTable { min-width: 1000px; }
+#resultTable td { vertical-align: top; padding: 14px; }
+#resultTable tbody tr td:first-child { border-left: 5px solid var(--row-color, transparent); }
+tr.r-reorder { --row-color: var(--crit); }
+tr.r-ok { --row-color: var(--ok); }
+.pname { font-weight: 700; font-size: 1.05rem; }
+.pmeta { display: block; color: var(--muted); font-size: 0.85rem; }
+.why { display: block; color: var(--muted); font-size: 0.88rem; margin-top: 6px; max-width: 42ch; }
+.big { font-size: 1.15rem; font-weight: 700; }
+.tag { display: inline-block; font-size: 0.85rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.tag.ok { color: var(--ok); background: var(--ok-bg); }
+.tag.warn { color: var(--warn); background: var(--warn-bg); }
+.tag.crit { color: var(--crit); background: var(--crit-bg); }
+.tag.info { color: var(--info); background: var(--info-bg); }
+.tag.none { color: var(--muted); background: var(--sunken); }
+.differs { display: block; margin-top: 6px; font-size: 0.82rem; color: var(--warn); font-weight: 600; }
+.empty { padding: 28px; text-align: center; color: var(--muted); }
+
+.how { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.how div { background: var(--sunken); border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; align-content: start; }
+.how h3 { margin: 0; font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; }
+.how p { color: var(--muted); font-size: 0.95rem; }
+</style>
+
+<div class="band gutter">
+  <div class="inner">
+    <div class="eyebrow">AIDA 1141 · Final project</div>
+    <h1>Reorder &amp; MOQ Checker</h1>
+    <p class="lede">Pick each product, then type its stock, minimum stock level, supplier MOQ, lead time and units sold in the last 4 weeks. The checker shows which products need reordering and whether ordering the MOQ is enough or likely to leave excess stock. It is for a manager to review; nothing is ordered.</p>
+  </div>
+</div>
+
+<main class="inner gutter">
+  <section class="section" aria-labelledby="inHead">
+    <div class="section-head">
+      <span class="step" aria-hidden="true">1</span>
+      <h2 id="inHead">Enter products</h2>
+      <p>Choose the product, category and supplier from the lists. Type the numbers in the green boxes. The rows loaded at the start are examples from the project's synthetic dataset.</p>
+    </div>
+    <div class="panel">
+      <table id="inputTable">
+        <colgroup>
+          <col style="width:20%"><col style="width:14%"><col style="width:18%">
+          <col style="width:8.5%"><col style="width:8.5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:9%">
+          <col style="width:7%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Supplier</th>
+            <th class="num typed">Stock on hand<span class="sub">units</span></th>
+            <th class="num typed">Min stock level<span class="sub">units</span></th>
+            <th class="num typed">MOQ<span class="sub">units</span></th>
+            <th class="num typed">Lead time<span class="sub">days</span></th>
+            <th class="num typed">Sold last 4 weeks<span class="sub">units</span></th>
+            <th><span style="position:absolute;left:-9999px">Remove</span></th>
+          </tr>
+        </thead>
+        <tbody id="inputs"></tbody>
+      </table>
+    </div>
+    <div class="toolbar">
+      <button class="primary" id="addBtn" type="button">+ Add product</button>
+      <button id="sampleBtn" type="button">Load examples</button>
+      <button id="clearBtn" type="button">Clear all</button>
+      <span class="toast" id="toast" role="status"></span>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="outHead">
+    <div class="section-head">
+      <span class="step" aria-hidden="true">2</span>
+      <h2 id="outHead">Results</h2>
+      <p>Updates as you type. Products that need reordering are listed first.</p>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div class="panel">
+      <table id="resultTable">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Below minimum?</th>
+            <th class="num">Days of stock left</th>
+            <th>Reorder?</th>
+            <th class="num">Suggested order</th>
+            <th>MOQ check</th>
+            <th>Store rule</th>
+          </tr>
+        </thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="howHead">
+    <div class="section-head">
+      <h2 id="howHead">How it works</h2>
+    </div>
+    <div class="how">
+      <div><h3>Average daily sales</h3><p>Units sold in the last 4 weeks ÷ 28. Days of stock left = stock on hand ÷ average daily sales.</p></div>
+      <div><h3>When to reorder</h3><p>When stock is at or below the sales expected before a delivery arrives (average × lead time), or below the minimum stock level.</p></div>
+      <div><h3>Suggested order and MOQ</h3><p>Enough for the lead time plus 30 days, and never less than the MOQ. If the MOQ would leave more than 60 days of stock, it is marked as likely excess.</p></div>
+      <div><h3>Store rule</h3><p>The current approach the project compares against: reorder only when stock is below the minimum, and always order exactly the MOQ.</p></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // Same fixed values as reorder_analysis.py
+  const WINDOW_DAYS = 28;   // "last 4 weeks"
+  const COVER_DAYS = 30;    // an order covers the lead time plus this many days
+  const EXCESS_DAYS = 60;   // more stock than this many days after ordering = likely excess
+
+  // Product list from the project's synthetic dataset (data/generate_synthetic_data.py)
+  const CATALOG = {
+    "Beverages": { supplier: "Prairie Beverage Co.", products: ["Sparkling Water 12pk", "Cold Brew Coffee", "Orange Juice 1L", "Iced Tea 6pk", "Energy Drink 4pk"] },
+    "Snacks": { supplier: "Northline Foods", products: ["Kettle Chips", "Trail Mix", "Granola Bars 6pk", "Pretzels", "Rice Crackers"] },
+    "Household": { supplier: "CleanPath Supply", products: ["Paper Towels 6pk", "Dish Soap", "Laundry Pods", "Trash Bags 40ct", "All-Purpose Cleaner"] },
+    "Personal Care": { supplier: "Aspen Wellness Dist.", products: ["Toothpaste", "Shampoo", "Hand Soap", "Sunscreen SPF 50", "Lip Balm"] },
+    "Seasonal": { supplier: "Summit Seasonal Goods", products: ["BBQ Charcoal", "Patio Citronella Candle", "Pool Noodle", "Bug Spray", "Ice Pack Cooler"] }
+  };
+  const CATEGORIES = Object.keys(CATALOG);
+  const SUPPLIERS = CATEGORIES.map((c) => CATALOG[c].supplier);
+  const categoryOf = (name) => CATEGORIES.find((c) => CATALOG[c].products.includes(name)) || "";
+
+  const EXAMPLES = [
+    { name: "Cold Brew Coffee", stock: 72, min: 35, moq: 720, lead: 5, sold: 551 },
+    { name: "Kettle Chips", stock: 0, min: 10, moq: 180, lead: 4, sold: 60 },
+    { name: "Rice Crackers", stock: 19, min: 25, moq: 72, lead: 4, sold: 326 },
+    { name: "All-Purpose Cleaner", stock: 11, min: 15, moq: 96, lead: 7, sold: 90 },
+    { name: "Hand Soap", stock: 60, min: 60, moq: 900, lead: 6, sold: 191 },
+    { name: "Granola Bars 6pk", stock: 35, min: 10, moq: 120, lead: 4, sold: 71 }
+  ];
+  const STORE_KEY = "reorder-checker-v3";
+  const NUM_FIELDS = ["stock", "min", "moq", "lead", "sold"];
+
+  let products = [];
+  let nextId = 1;
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- the rule (mirrors recommend() in reorder_analysis.py) ----------
+  function evaluate(p) {
+    if (!p.name) return { error: "Choose a product." };
+    if (NUM_FIELDS.some((k) => !Number.isFinite(p[k]) || p[k] < 0)) return { error: "Numbers must be 0 or more." };
+    const avg = p.sold / WINDOW_DAYS;
+    const reorderPoint = Math.max(p.min, avg * p.lead);
+    const reorder = p.stock <= reorderPoint;
+    let needed = 0;
+    if (reorder) {
+      const target = Math.max(p.min, avg * (p.lead + COVER_DAYS));
+      needed = Math.max(1, Math.ceil(target - p.stock));
+    }
+    const order = reorder ? Math.max(needed, p.moq) : 0;
+    const coverAfter = avg > 0 ? (p.stock + order) / avg : Infinity;
+    let check = "No order needed";
+    if (reorder) {
+      if (needed > p.moq) check = "Order more than MOQ";
+      else if (coverAfter > EXCESS_DAYS) check = "MOQ likely creates excess";
+      else check = "MOQ is enough";
+    }
+    return { avg, reorder, needed, order, coverAfter, check, daysLeft: avg > 0 ? p.stock / avg : Infinity, belowMin: p.stock < p.min };
+  }
+
+  // ---------- page ----------
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+  const int = (n) => Number(n).toLocaleString();
+  const days = (n) => Number.isFinite(n) ? n.toLocaleString(undefined, { maximumFractionDigits: 1, minimumFractionDigits: 1 }) : "no sales";
+
+  function makeProduct(d) {
+    const category = d.category || categoryOf(d.name || "");
+    return {
+      id: nextId++, name: d.name || "", category,
+      supplier: d.supplier || (category ? CATALOG[category].supplier : ""),
+      stock: Number(d.stock ?? 0), min: Number(d.min ?? 0), moq: Number(d.moq ?? 0),
+      lead: Number(d.lead ?? 0), sold: Number(d.sold ?? 0)
+    };
+  }
+
+  function options(list, selected, placeholder) {
+    return `<option value="">${placeholder}</option>` +
+      list.map((v) => `<option value="${esc(v)}"${v === selected ? " selected" : ""}>${esc(v)}</option>`).join("");
+  }
+
+  function productOptions(p) {
+    const cats = p.category ? [p.category] : CATEGORIES;
+    return '<option value="">Choose a product</option>' + cats.map((c) =>
+      `<optgroup label="${esc(c)}">` + CATALOG[c].products.map((n) =>
+        `<option value="${esc(n)}"${n === p.name ? " selected" : ""}>${esc(n)}</option>`).join("") + "</optgroup>"
+    ).join("");
+  }
+
+  function renderInputs() {
+    const tbody = $("inputs");
+    if (!products.length) {
+      tbody.innerHTML = '<tr><td colspan="9" class="empty">No products yet. Press <b>+ Add product</b> to enter one, or <b>Load examples</b>.</td></tr>';
+      return;
+    }
+    const num = (p, k, label) => `<input id="${k}-${p.id}" data-k="${k}" type="number" min="0" step="1" inputmode="numeric" value="${Number.isFinite(p[k]) ? p[k] : ""}" aria-label="${label}">`;
+    tbody.innerHTML = products.map((p) => `
+      <tr data-id="${p.id}">
+        <td><select id="name-${p.id}" data-k="name" aria-label="Product">${productOptions(p)}</select></td>
+        <td><select id="category-${p.id}" data-k="category" aria-label="Category">${options(CATEGORIES, p.category, "Any category")}</select></td>
+        <td><select id="supplier-${p.id}" data-k="supplier" aria-label="Supplier">${options(SUPPLIERS, p.supplier, "Choose a supplier")}</select></td>
+        <td>${num(p, "stock", "Stock on hand")}</td>
+        <td>${num(p, "min", "Minimum stock level")}</td>
+        <td>${num(p, "moq", "MOQ")}</td>
+        <td>${num(p, "lead", "Lead time in days")}</td>
+        <td>${num(p, "sold", "Units sold in the last 4 weeks")}</td>
+        <td><button class="remove" type="button" data-remove="${p.id}" aria-label="Remove ${esc(p.name || "product")}">Remove</button></td>
+      </tr>`).join("");
+  }
+
+  function checkTag(check) {
+    const map = { "MOQ is enough": "ok", "Order more than MOQ": "info", "MOQ likely creates excess": "warn", "No order needed": "none" };
+    return `<span class="tag ${map[check]}">${check}</span>`;
+  }
+
+  function renderResults() {
+    const rows = products.map((p) => ({ p, r: evaluate(p) }));
+    const good = rows.filter((x) => !x.r.error).sort((a, b) => (b.r.reorder - a.r.reorder) || a.p.name.localeCompare(b.p.name));
+    const bad = rows.filter((x) => x.r.error);
+
+    const nReorder = good.filter((x) => x.r.reorder).length;
+    const nExcess = good.filter((x) => x.r.check === "MOQ likely creates excess").length;
+    const nStore = good.filter((x) => x.r.belowMin).length;
+    $("tiles").innerHTML = `
+      <div class="tile crit"><b>${nReorder}<small> / ${good.length}</small></b><span>products need reordering</span></div>
+      <div class="tile store"><b>${nStore}</b><span>caught by the store rule (below minimum)</span></div>
+      <div class="tile warn"><b>${nExcess}</b><span>would likely have excess stock if the MOQ is ordered</span></div>`;
+
+    const tbody = $("results");
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="7" class="empty">Results appear here once you add a product.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = good.map(({ p, r }) => {
+      let why;
+      if (!r.reorder) why = `About ${days(r.daysLeft)} days of stock; a delivery takes ${int(p.lead)}.`;
+      else if (r.check === "Order more than MOQ") why = `Needs ${int(r.needed)} to last ${int(p.lead)} + ${COVER_DAYS} days.`;
+      else if (r.check === "MOQ likely creates excess") why = `Needs ${int(r.needed)}, but the MOQ of ${int(p.moq)} would last about ${days(r.coverAfter)} days.`;
+      else why = `Needs ${int(r.needed)}; the MOQ of ${int(p.moq)} would last about ${days(r.coverAfter)} days.`;
+      const store = r.belowMin ? `Order MOQ (${int(p.moq)})` : "Wait";
+      const differs = (r.reorder !== r.belowMin) || (r.reorder && r.order !== p.moq);
+      const meta = [p.category, p.supplier].filter(Boolean).map(esc).join(" · ");
+      return `<tr class="${r.reorder ? "r-reorder" : "r-ok"}">
+        <td><span class="pname">${esc(p.name)}</span>${meta ? `<span class="pmeta">${meta}</span>` : ""}<span class="why">${why}</span></td>
+        <td>${r.belowMin ? '<span class="tag crit">Yes</span>' : '<span class="tag none">No</span>'}</td>
+        <td class="num big">${days(r.daysLeft)}</td>
+        <td>${r.reorder ? (p.stock === 0 ? '<span class="tag crit">Yes · out of stock</span>' : '<span class="tag crit">Yes</span>') : '<span class="tag ok">No</span>'}</td>
+        <td class="num big">${r.order ? int(r.order) : "—"}</td>
+        <td>${checkTag(r.check)}</td>
+        <td>${store}${differs ? '<span class="differs">Differs from the suggestion</span>' : ""}</td>
+      </tr>`;
+    }).join("") + bad.map(({ p, r }) =>
+      `<tr><td><span class="pname">${esc(p.name || "New product")}</span><span class="why">${r.error}</span></td><td colspan="6"><span class="tag none">Waiting for input</span></td></tr>`
+    ).join("");
+  }
+
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(products.map(({ id, ...rest }) => rest))); } catch (e) { /* storage unavailable */ }
+  }
+  function load() {
+    try { const a = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); return Array.isArray(a) ? a : null; } catch (e) { return null; }
+  }
+  function refresh() { renderInputs(); renderResults(); save(); }
+
+  let toastTimer;
+  function toast(msg) {
+    $("toast").textContent = msg;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { $("toast").textContent = ""; }, 3500);
+  }
+
+  // ---------- events ----------
+  function findRow(el) {
+    const row = el.closest("tr");
+    return row ? products.find((x) => x.id === Number(row.dataset.id)) : null;
+  }
+  $("inputs").addEventListener("change", (e) => {
+    const k = e.target.dataset.k; const p = findRow(e.target);
+    if (!p || !k || e.target.tagName !== "SELECT") return;
+    const v = e.target.value;
+    if (k === "name") {
+      p.name = v;
+      if (v) { p.category = categoryOf(v); p.supplier = CATALOG[p.category].supplier; }
+    } else if (k === "category") {
+      p.category = v;
+      if (v && p.name && categoryOf(p.name) !== v) p.name = "";
+      if (v) p.supplier = CATALOG[v].supplier;
+    } else {
+      p.supplier = v;
+    }
+    refresh();
+    const again = $(`${k}-${p.id}`); if (again) again.focus();
+  });
+  $("inputs").addEventListener("input", (e) => {
+    const k = e.target.dataset.k; const p = findRow(e.target);
+    if (!p || !NUM_FIELDS.includes(k)) return;
+    const v = e.target.value === "" ? NaN : Number(e.target.value);
+    p[k] = v;
+    e.target.classList.toggle("bad", !Number.isFinite(v) || v < 0);
+    renderResults(); save();
+  });
+  $("inputs").addEventListener("click", (e) => {
+    const id = Number(e.target.dataset.remove);
+    if (!id) return;
+    const p = products.find((x) => x.id === id);
+    products = products.filter((x) => x.id !== id);
+    refresh();
+    toast(`Removed ${p && p.name ? p.name : "product"}.`);
+  });
+  $("addBtn").addEventListener("click", () => {
+    const p = makeProduct({ stock: 0, min: 10, moq: 24, lead: 5, sold: 0 });
+    products.push(p);
+    refresh();
+    const el = $("name-" + p.id); if (el) el.focus();
+  });
+  $("sampleBtn").addEventListener("click", () => {
+    products = EXAMPLES.map(makeProduct); refresh();
+    toast("Loaded 6 example products.");
+  });
+  $("clearBtn").addEventListener("click", () => {
+    const b = $("clearBtn");
+    if (b.dataset.armed !== "1") {
+      b.dataset.armed = "1"; b.textContent = "Click again to clear";
+      setTimeout(() => { b.dataset.armed = ""; b.textContent = "Clear all"; }, 3000);
+      return;
+    }
+    b.dataset.armed = ""; b.textContent = "Clear all";
+    products = []; refresh(); toast("Cleared all products.");
+  });
+
+  const saved = load();
+  products = (saved && saved.length ? saved : EXAMPLES).map(makeProduct);
+  refresh();
+})();
+</script>

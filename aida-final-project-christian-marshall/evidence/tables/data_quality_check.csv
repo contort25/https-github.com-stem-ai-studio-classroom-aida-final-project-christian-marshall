@@ -1,0 +1,10 @@
+check,result,detail
+Records,note,"25 products, 4550 daily sales rows"
+Missing values,pass,no blank values in either file
+Negative or non-numeric values,pass,every number is readable and 0 or more
+Duplicate products,pass,every product_id is unique
+Duplicate sales days,pass,one sales row per product per day
+Sales for unknown products,pass,every sales row matches a product
+Missing sales days,pass,all 25 products have a row for all 182 days (2026-03-01 to 2026-08-29)
+Zero MOQ or lead time,pass,every product has an MOQ and a lead time above 0
+Products with no recent sales,pass,every product sold something in the last 28 days

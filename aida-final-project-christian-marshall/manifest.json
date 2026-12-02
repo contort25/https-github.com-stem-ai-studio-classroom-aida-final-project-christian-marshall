@@ -2,7 +2,7 @@
   "project": "Retail Inventory Reordering and Minimum Order Quantity Analysis",
   "course": "AIDA 1141 Final Professional Project",
   "author": "Christian Marshall",
-  "generated": "2026-11-16",
+  "generated": "2026-12-01",
   "files": [
     {
       "path": ".gitignore",
@@ -11,16 +11,76 @@
       "sha256": "600a75184a65e4c5"
     },
     {
+      "path": "Christian-ai-use.md",
+      "description": "AI tools used, what they helped with, how results were checked, what was changed or rejected",
+      "bytes": 4285,
+      "sha256": "fc0d18b9ba84b781"
+    },
+    {
+      "path": "Christian-course-contribution-map.md",
+      "description": "AIDA 1141 contribution and the ten deliverables with locations",
+      "bytes": 4612,
+      "sha256": "edd759c02ef357bc"
+    },
+    {
+      "path": "Christian-data-sources.md",
+      "description": "Data source, permission, fields, preparation, exploratory analysis, limits",
+      "bytes": 6179,
+      "sha256": "cffcddb6eed073c8"
+    },
+    {
+      "path": "Christian-decision-brief.md",
+      "description": "Finding, recommendation, uncertainty, when to pause or reject",
+      "bytes": 3119,
+      "sha256": "2914c93b8f9220fd"
+    },
+    {
+      "path": "Christian-demo-plan.md",
+      "description": "Presentation plan and the result traced to its evidence",
+      "bytes": 2539,
+      "sha256": "362d3fce5fb9be3d"
+    },
+    {
+      "path": "Christian-evaluation.md",
+      "description": "Data check, baseline comparison, failure case, changed-setting check, limits, interpretation",
+      "bytes": 10235,
+      "sha256": "f66a666b75ea9a89"
+    },
+    {
+      "path": "Christian-functional-requirements.md",
+      "description": "15 functional requirements with tests, expected and actual results, evidence",
+      "bytes": 9182,
+      "sha256": "8a641a651845347a"
+    },
+    {
+      "path": "Christian-project-plan.md",
+      "description": "Problem, user, decision, scope, success criterion, alternatives, method fit, lead time, risks, changes",
+      "bytes": 13977,
+      "sha256": "2742315d4d87772f"
+    },
+    {
+      "path": "Christian-responsible-use.md",
+      "description": "Privacy, permission, bias, risks, human oversight, when not to use",
+      "bytes": 3577,
+      "sha256": "9d219f6fed55bdf1"
+    },
+    {
+      "path": "Christian-retrospective.md",
+      "description": "What I learned, one challenge and response",
+      "bytes": 1877,
+      "sha256": "8b2cc65e43e6978f"
+    },
+    {
       "path": "README.md",
-      "description": "Workspace README",
-      "bytes": 7298,
-      "sha256": "479e86f2c509a41c"
+      "description": "Project overview, folder guide, dependencies and how to run",
+      "bytes": 4330,
+      "sha256": "c26924b5c97f3402"
     },
     {
       "path": "RUN_NOTE.md",
-      "description": "How to reproduce the analysis; settings",
-      "bytes": 4034,
-      "sha256": "0bb563cc0622812c"
+      "description": "Detailed run guide and settings",
+      "bytes": 5430,
+      "sha256": "2293b78ee56495c7"
     },
     {
       "path": "app/reorder-checker.html",
@@ -35,28 +95,10 @@
       "sha256": "b5fae0d98a1215c3"
     },
     {
-      "path": "courses/AIDA-1141/data/README.md",
-      "description": "",
-      "bytes": 535,
-      "sha256": "983f6724fc3cf237"
-    },
-    {
-      "path": "courses/AIDA-1141/evidence/README.md",
-      "description": "",
-      "bytes": 497,
-      "sha256": "921a305be5ed1e80"
-    },
-    {
-      "path": "courses/AIDA-1141/src/README.md",
-      "description": "",
-      "bytes": 670,
-      "sha256": "21036c203d8f943e"
-    },
-    {
-      "path": "data-card.md",
-      "description": "Data source, permission, row meaning, fields, preparation, limits",
-      "bytes": 3751,
-      "sha256": "2ef61e12861cc135"
+      "path": "data/README.md",
+      "description": "Note on the data folder",
+      "bytes": 626,
+      "sha256": "5d0faa557c1ef08b"
     },
     {
       "path": "data/daily_sales.csv",
@@ -71,22 +113,16 @@
       "sha256": "8a6c1014472cf2f4"
     },
     {
-      "path": "decision-brief.md",
-      "description": "Finding, recommendation, uncertainty, when to pause or reject",
-      "bytes": 2786,
-      "sha256": "509fe1b770319624"
+      "path": "evidence/README.md",
+      "description": "Note on the evidence folder",
+      "bytes": 855,
+      "sha256": "14b61231ef0cd5ab"
     },
     {
-      "path": "demo-plan.md",
-      "description": "Presentation plan and the result traced to its evidence",
-      "bytes": 0,
-      "sha256": "e3b0c44298fc1c14"
-    },
-    {
-      "path": "evaluation.md",
-      "description": "Baseline, method, measures, results, failure case, changed-setting check, interpretation",
-      "bytes": 7586,
-      "sha256": "0d5f89119b525d91"
+      "path": "evidence/figures/fig0_exploratory_sales_and_stock.png",
+      "description": "Weekly sales by demand pattern; days of stock on hand",
+      "bytes": 149448,
+      "sha256": "f0cc56ac11a6f5bb"
     },
     {
       "path": "evidence/figures/fig1_moq_check.png",
@@ -109,8 +145,8 @@
     {
       "path": "evidence/figures/fig4_changed_setting_check.png",
       "description": "Changed-setting check",
-      "bytes": 56679,
-      "sha256": "aec72bc8eb47cfc3"
+      "bytes": 67260,
+      "sha256": "ae17bf76b376343c"
     },
     {
       "path": "evidence/figures/fig5_seasonal_failure_case.png",
@@ -119,16 +155,22 @@
       "sha256": "6281df71729b1862"
     },
     {
+      "path": "evidence/functional_requirements_check.txt",
+      "description": "Output of the functional requirements check",
+      "bytes": 6795,
+      "sha256": "b23401cfb96d6bb5"
+    },
+    {
       "path": "evidence/run-output.txt",
       "description": "Output of the last analysis run",
-      "bytes": 4904,
-      "sha256": "df5ab313b599b193"
+      "bytes": 7627,
+      "sha256": "47d2e516c63083dc"
     },
     {
       "path": "evidence/tables/changed_setting_check.csv",
-      "description": "One-setting-at-a-time runs",
-      "bytes": 747,
-      "sha256": "aafae04fe476f03a"
+      "description": "One-setting-at-a-time runs, including late deliveries",
+      "bytes": 1003,
+      "sha256": "ea4f62b1ab022bac"
     },
     {
       "path": "evidence/tables/data_quality_check.csv",
@@ -141,6 +183,18 @@
       "description": "Demand estimates vs held-back actuals",
       "bytes": 1850,
       "sha256": "1267d255e584a88c"
+    },
+    {
+      "path": "evidence/tables/exploratory_summary.csv",
+      "description": "Per-product exploratory summary and unusual cases",
+      "bytes": 3404,
+      "sha256": "4bd06a5292833d4b"
+    },
+    {
+      "path": "evidence/tables/functional_requirements_check.csv",
+      "description": "Functional requirements check results",
+      "bytes": 5798,
+      "sha256": "16c7b7ec79f6b8fa"
     },
     {
       "path": "evidence/tables/policy_backtest.csv",
@@ -157,8 +211,8 @@
     {
       "path": "evidence/test-output.txt",
       "description": "Output of the last test run",
-      "bytes": 3662,
-      "sha256": "73151ba17116e4cd"
+      "bytes": 3993,
+      "sha256": "58aa4c765b818ed3"
     },
     {
       "path": "manifest.json",
@@ -167,14 +221,14 @@
     {
       "path": "presentation/AIDA1141_FinalProject_Presentation.pptx",
       "description": "Presentation slides with speaker notes",
-      "bytes": 512049,
-      "sha256": "1f41d95c4b746304"
+      "bytes": 513018,
+      "sha256": "6f9872805c6ed970"
     },
     {
       "path": "presentation/final-demo-notes.md",
       "description": "Final presentation and demo notes",
-      "bytes": 2704,
-      "sha256": "22ee24126e608a55"
+      "bytes": 2725,
+      "sha256": "fc0597b888dacd0e"
     },
     {
       "path": "presentation/presentation-outline.md",
@@ -189,16 +243,10 @@
       "sha256": "c58ab99282c8b7de"
     },
     {
-      "path": "project-plan.md",
-      "description": "Question, intended user, decision owner, scope, success measure, approach, changes",
-      "bytes": 6569,
-      "sha256": "26bb6622f9ee2ff6"
-    },
-    {
       "path": "project-progress.md",
       "description": "Checkpoint progress record",
-      "bytes": 4203,
-      "sha256": "36cc6835d2ded5de"
+      "bytes": 4276,
+      "sha256": "6f215b467f6b4cbc"
     },
     {
       "path": "requirements.txt",
@@ -207,22 +255,10 @@
       "sha256": "a9279969253af03d"
     },
     {
-      "path": "responsible-use.md",
-      "description": "Privacy, permission, bias, risks, human oversight, when not to use",
-      "bytes": 3317,
-      "sha256": "6f527a2b3ce55b63"
-    },
-    {
-      "path": "retrospective.md",
-      "description": "What I learned, one challenge and response",
-      "bytes": 2154,
-      "sha256": "36fb06ca7b6e3fa4"
-    },
-    {
       "path": "scope-matrix.md",
       "description": "Scope matrix and feedback log",
-      "bytes": 7230,
-      "sha256": "76e32514fc71f1b1"
+      "bytes": 7965,
+      "sha256": "ec30742e3accf16d"
     },
     {
       "path": "shared-resources/data-inventory.md",
@@ -237,6 +273,18 @@
       "sha256": "b7460a15bde16373"
     },
     {
+      "path": "src/README.md",
+      "description": "Note on the src folder",
+      "bytes": 947,
+      "sha256": "f08f7ee457acf074"
+    },
+    {
+      "path": "src/check_requirements.py",
+      "description": "Tests the 15 functional requirements and records actual results",
+      "bytes": 17241,
+      "sha256": "7cce2e7f25c7fcd0"
+    },
+    {
       "path": "src/generate_synthetic_data.py",
       "description": "Generates the synthetic dataset (seed 1141)",
       "bytes": 5600,
@@ -245,20 +293,20 @@
     {
       "path": "src/make_manifest.py",
       "description": "Rebuilds this manifest",
-      "bytes": 4876,
-      "sha256": "395f4d7570c33d71"
+      "bytes": 5954,
+      "sha256": "b48638b31800cf08"
     },
     {
       "path": "src/reorder_analysis.py",
       "description": "The analysis script",
-      "bytes": 35032,
-      "sha256": "4d05ff0793026155"
+      "bytes": 42111,
+      "sha256": "a115646ca628a1f9"
     },
     {
       "path": "tests/test_reorder_logic.py",
-      "description": "31 unit tests",
-      "bytes": 9226,
-      "sha256": "22d202f436be804f"
+      "description": "33 unit tests",
+      "bytes": 10439,
+      "sha256": "d261acc687da0650"
     }
   ]
 }

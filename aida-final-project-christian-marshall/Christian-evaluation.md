@@ -118,6 +118,9 @@ Each run changes one setting. Every run starts the replay from the same stock, s
 - **Stock versus service.** Fewer lost sales come from holding more stock (+23% on average). The method does not decide that trade-off; the manager does, product by product, and the cover days setting moves it either way.
 - **Small groups.** Each demand pattern has only 4 to 8 products, so differences between patterns show direction, not a precise size.
 - **Settings are judgment calls.** The 4-week window, 30 days of cover and 60-day excess limit were set before the results and not tuned on them; the changed-setting check shows how much each matters.
+- **One dataset.** Every result comes from one synthetic dataset (seed 1141). The comparisons have not been repeated on other seeds, so the size of the differences could change with another draw of the data.
+- **Not compared at matched stock.** The replay gain comes with about 23% more average stock. The store rule was not run at the same average stock, so part of the gain may come from holding more stock rather than from better timing.
+- **Next steps, not yet done.** Repeat the demand and replay comparisons on several seeds, and compare the data-driven rule with the store rule at matched average stock. Both would show how much of the result depends on this dataset and on the extra stock.
 
 ## Interpretation
 

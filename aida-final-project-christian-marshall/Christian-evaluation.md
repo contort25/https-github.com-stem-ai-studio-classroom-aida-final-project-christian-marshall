@@ -29,6 +29,8 @@ All checks pass on this data: 25 products, 4,550 sales rows, and every product h
 
 - **Demand estimate error:** MAE in units per day. Each estimate is made from sales before 2026-08-02 and compared with the actual average over the last 28 days, which no estimate sees.
 - **Replay:** the last 84 days of real sales are replayed under both rules. Both start from the same stock (14 days of demand). Measured: units of sales lost, fill rate, orders placed and average stock held. Lost sales are not backordered, and one order can be outstanding at a time.
+- **Order timing.** An order is placed on the day stock falls to its trigger (below the minimum for the store rule, at or below the reorder point for the data-driven rule). It arrives after the lead time, plus any delivery delay in that run.
+- **Average stock.** The mean of end-of-day stock over the 84 days, summed across all 25 products, in units.
 - **Changed-setting check:** each run changes one setting and repeats the recommendations, replay and demand error.
 
 ## Results
@@ -120,6 +122,8 @@ Each run changes one setting. Every run starts the replay from the same stock, s
 - **Settings are judgment calls.** The 4-week window, 30 days of cover and 60-day excess limit were set before the results and not tuned on them; the changed-setting check shows how much each matters.
 - **One dataset.** Every result comes from one synthetic dataset (seed 1141). The comparisons have not been repeated on other seeds, so the size of the differences could change with another draw of the data.
 - **Not compared at matched stock.** The replay gain comes with about 23% more average stock. The store rule was not run at the same average stock, so part of the gain may come from holding more stock rather than from better timing.
+- **Changing demand.** The replay uses the sales that actually happened, so it cannot show how the rules would respond to a demand shift that the data does not contain. The seasonal failure case is the closest test in this evaluation.
+- **Next test.** Before the 75% figure is used for any real store, repeat this comparison on a later period or on permitted real data.
 - **Next steps, not yet done.** Repeat the demand and replay comparisons on several seeds, and compare the data-driven rule with the store rule at matched average stock. Both would show how much of the result depends on this dataset and on the extra stock.
 
 ## Interpretation

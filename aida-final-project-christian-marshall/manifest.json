@@ -2,7 +2,7 @@
   "project": "Retail Inventory Reordering and Minimum Order Quantity Analysis",
   "course": "AIDA 1141 Final Professional Project",
   "author": "Christian Marshall",
-  "generated": "2026-12-01",
+  "generated": "2026-12-07",
   "files": [
     {
       "path": ".gitignore",
@@ -43,20 +43,20 @@
     {
       "path": "Christian-evaluation.md",
       "description": "Data check, baseline comparison, failure case, changed-setting check, limits, interpretation",
-      "bytes": 10235,
-      "sha256": "f66a666b75ea9a89"
+      "bytes": 11653,
+      "sha256": "5441c8eb5146e833"
     },
     {
       "path": "Christian-functional-requirements.md",
       "description": "15 functional requirements with tests, expected and actual results, evidence",
       "bytes": 9182,
-      "sha256": "8a641a651845347a"
+      "sha256": "9d074e2e82f6b68f"
     },
     {
       "path": "Christian-project-plan.md",
       "description": "Problem, user, decision, scope, success criterion, alternatives, method fit, lead time, risks, changes",
-      "bytes": 13977,
-      "sha256": "2742315d4d87772f"
+      "bytes": 14076,
+      "sha256": "3cef6f928001b75f"
     },
     {
       "path": "Christian-responsible-use.md",
@@ -158,7 +158,7 @@
       "path": "evidence/functional_requirements_check.txt",
       "description": "Output of the functional requirements check",
       "bytes": 6795,
-      "sha256": "b23401cfb96d6bb5"
+      "sha256": "141adcb12635e76e"
     },
     {
       "path": "evidence/run-output.txt",
@@ -239,14 +239,14 @@
     {
       "path": "project-charter.md",
       "description": "Project charter and dated plan updates",
-      "bytes": 6333,
-      "sha256": "c58ab99282c8b7de"
+      "bytes": 6880,
+      "sha256": "718fd6176d7823c8"
     },
     {
       "path": "project-progress.md",
       "description": "Checkpoint progress record",
-      "bytes": 4276,
-      "sha256": "6f215b467f6b4cbc"
+      "bytes": 4650,
+      "sha256": "eb2509b4138aacc5"
     },
     {
       "path": "requirements.txt",
@@ -257,8 +257,8 @@
     {
       "path": "scope-matrix.md",
       "description": "Scope matrix and feedback log",
-      "bytes": 7965,
-      "sha256": "ec30742e3accf16d"
+      "bytes": 8628,
+      "sha256": "d73553cf19f8be11"
     },
     {
       "path": "shared-resources/data-inventory.md",
